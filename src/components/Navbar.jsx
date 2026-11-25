@@ -46,11 +46,11 @@ export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setA
           onClick={() => scrollToSection('hero')}
         >
           <img 
-            src="/images/IMG-20261106-WA0029.jpg" 
+            src="/images/labuk-main-logo.jpg" 
             alt="Labuk Agro Ltd" 
-            className="h-8 xs:h-9 sm:h-11 w-auto object-contain rounded-lg border border-[#e5e1d5]"
+            className="h-8 xs:h-9 sm:h-11 w-auto object-contain rounded-lg border border-[#e5e1d5] shadow-xs"
             onError={(e) => {
-              e.currentTarget.src = "https://labukagro.com/wp-content/uploads/2024/12/cropped-LABUK-LOGO.png";
+              e.currentTarget.src = "/images/IMG-20261106-WA0029.jpg";
             }}
           />
           <div>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, Loader2 } from 'lucide-react';
 
-export default function CheckoutModal() {
+export default function CheckoutModal({ onOpenPolicy }) {
   const {
     cart,
     isCheckoutOpen,
@@ -15,6 +15,7 @@ export default function CheckoutModal() {
   const [step, setStep] = useState('form'); // 'form' or 'success'
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -48,7 +49,8 @@ export default function CheckoutModal() {
           address: formData.address,
           city: formData.city,
           state: formData.state,
-          shippingMethod: formData.shippingMethod
+          shippingMethod: formData.shippingMethod,
+          marketingConsent: Boolean(marketingConsent)
         },
         items: cart.map(item => ({
           productId: item.product.id,
@@ -358,6 +360,47 @@ export default function CheckoutModal() {
                   <span>Total Due</span>
                   <span className="tabular-nums">{formatPrice(grandTotalNGN)}</span>
                 </div>
+              </div>
+
+              {/* Marketing Consent & Privacy Disclosure */}
+              <div className="space-y-2 pt-1 border-t border-[#e5e1d5]/70">
+                <label className="flex items-start gap-2.5 cursor-pointer text-xs text-stone-700 select-none py-1">
+                  <input
+                    type="checkbox"
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                    className="mt-0.5 rounded text-[#1b4332] focus:ring-[#1b4332]"
+                  />
+                  <span>Keep me updated with seasonal harvest offers and farm updates from Labuk Agro (optional)</span>
+                </label>
+
+                <p className="text-[11px] text-stone-500 leading-relaxed font-normal">
+                  By placing an order, you agree to our{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy && onOpenPolicy('terms')}
+                    className="text-[#1b4332] font-semibold underline hover:text-[#2d6a4f] cursor-pointer"
+                  >
+                    Terms of Service
+                  </button>{' '}
+                  and{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy && onOpenPolicy('refund')}
+                    className="text-[#1b4332] font-semibold underline hover:text-[#2d6a4f] cursor-pointer"
+                  >
+                    Refund Policy
+                  </button>
+                  , and acknowledge our{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy && onOpenPolicy('privacy')}
+                    className="text-[#1b4332] font-semibold underline hover:text-[#2d6a4f] cursor-pointer"
+                  >
+                    Privacy Policy
+                  </button>
+                  . Card credentials are encrypted and processed by Paystack — we never store full card details or PINs on our servers.
+                </p>
               </div>
 
               {errorMessage && (

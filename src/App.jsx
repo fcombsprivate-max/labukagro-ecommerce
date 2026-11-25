@@ -17,6 +17,8 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import OrderSuccessModal from './components/OrderSuccessModal';
 import OrderTrackingModal from './components/OrderTrackingModal';
 import AdminOrdersModal from './components/AdminOrdersModal';
+import PolicyModal from './components/PolicyModal';
+import CookieConsentBanner from './components/CookieConsentBanner';
 import { CheckCircle2 } from 'lucide-react';
 
 function StoreLayout() {
@@ -35,6 +37,36 @@ function StoreLayout() {
 
   // Admin Order Management State
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+
+  // Policy Documentation & Compliance State
+  const [isPolicyOpen, setIsPolicyOpen] = useState(false);
+  const [activePolicy, setActivePolicy] = useState('privacy');
+  const [isCookieSettingsOpen, setIsCookieSettingsOpen] = useState(false);
+
+  const handleOpenPolicy = (policyKey = 'privacy') => {
+    setActivePolicy(policyKey);
+    setIsPolicyOpen(true);
+  };
+
+  const handleClosePolicy = () => {
+    setIsPolicyOpen(false);
+    const hash = window.location.hash.toLowerCase();
+    if (['#privacy', '#terms', '#refund', '#refunds', '#cookie', '#cookies', '#cookie-policy'].includes(hash)) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
+
+  const handleOpenCookieSettings = () => {
+    setIsCookieSettingsOpen(true);
+  };
+
+  const handleCloseCookieSettings = () => {
+    setIsCookieSettingsOpen(false);
+    const hash = window.location.hash.toLowerCase();
+    if (['#cookie-settings', '#cookiesettings'].includes(hash)) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
 
   // Check URL parameters for Paystack payment return callback
   useEffect(() => {
@@ -55,6 +87,16 @@ function StoreLayout() {
         setIsAdminOpen(true);
       } else if (hash === '#track') {
         setIsTrackingOpen(true);
+      } else if (hash === '#privacy') {
+        handleOpenPolicy('privacy');
+      } else if (hash === '#terms') {
+        handleOpenPolicy('terms');
+      } else if (hash === '#refund' || hash === '#refunds') {
+        handleOpenPolicy('refund');
+      } else if (hash === '#cookie' || hash === '#cookies' || hash === '#cookie-policy') {
+        handleOpenPolicy('cookie');
+      } else if (hash === '#cookie-settings' || hash === '#cookiesettings') {
+        handleOpenCookieSettings();
       }
     };
 
@@ -135,6 +177,8 @@ function StoreLayout() {
         onWholesaleClick={handleWholesaleClick}
         onOpenTracking={() => setIsTrackingOpen(true)}
         onOpenAdmin={() => setIsAdminOpen(true)}
+        onOpenPolicy={handleOpenPolicy}
+        onOpenCookieSettings={handleOpenCookieSettings}
       />
 
       {/* Extreme End Notice */}
@@ -145,7 +189,7 @@ function StoreLayout() {
       {/* Modals & Overlays */}
       <ProductModal />
       <CartDrawer />
-      <CheckoutModal />
+      <CheckoutModal onOpenPolicy={handleOpenPolicy} />
       <ConsultationModal />
 
       {/* Verified Payment Success Confirmation Modal */}
@@ -173,6 +217,21 @@ function StoreLayout() {
       <AdminOrdersModal
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
+      />
+
+      {/* Official Website Policies & Compliance Documentation Modal */}
+      <PolicyModal
+        isOpen={isPolicyOpen}
+        onClose={handleClosePolicy}
+        initialPolicy={activePolicy}
+        onOpenCookieSettings={handleOpenCookieSettings}
+      />
+
+      {/* Interactive Cookie Consent Banner & Preferences Control */}
+      <CookieConsentBanner
+        onOpenPolicy={handleOpenPolicy}
+        isPreferencesOpen={isCookieSettingsOpen}
+        onClosePreferences={handleCloseCookieSettings}
       />
 
       {/* Direct WhatsApp Widget */}

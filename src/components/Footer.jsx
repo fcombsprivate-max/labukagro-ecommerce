@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 
-export default function Footer({ onCategorySelect, onWholesaleClick, onOpenTracking, onOpenAdmin }) {
+export default function Footer({ 
+  onCategorySelect, 
+  onWholesaleClick, 
+  onOpenTracking, 
+  onOpenAdmin,
+  onOpenPolicy,
+  onOpenCookieSettings
+}) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -68,10 +75,13 @@ export default function Footer({ onCategorySelect, onWholesaleClick, onOpenTrack
           <div className="sm:col-span-2 lg:col-span-4 space-y-3.5 sm:space-y-4">
             <div className="flex items-center gap-2.5 xs:gap-3">
               <img 
-                src="/images/IMG-20261106-WA0029.jpg" 
-                alt="Labuk Agro" 
-                className="h-9 xs:h-10 w-auto object-contain rounded-lg border border-white/10"
+                src="/images/labuk-main-logo.jpg" 
+                alt="Labuk Agro Ltd" 
+                className="h-10 xs:h-11 w-auto object-contain rounded-lg border border-white/20 bg-black/40 shadow-xs"
                 loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src = "/images/IMG-20261106-WA0029.jpg";
+                }}
               />
               <span className="text-xl xs:text-2xl font-extrabold text-white tracking-tight">
                 LABUK AGRO
@@ -225,22 +235,75 @@ export default function Footer({ onCategorySelect, onWholesaleClick, onOpenTrack
             </ul>
           </div>
 
-          {/* Quality Assurance */}
+          {/* Policies & Compliance */}
           <div className="lg:col-span-3 space-y-2.5 sm:space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              Quality Assurance
+              Policies & Legal
             </h4>
-            <p className="text-xs text-emerald-200 leading-relaxed font-normal">
-              Every production batch is hygienically extracted under cold-pressed expeller conditions meeting NAFDAC and Technology Incubation Center standards.
-            </p>
-            <div className="flex flex-col gap-2 pt-1 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
-                <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                <span>NAFDAC Certified</span>
+            <ul className="space-y-2 text-xs text-emerald-200">
+              <li>
+                <button 
+                  type="button"
+                  onClick={() => onOpenPolicy && onOpenPolicy('privacy')} 
+                  className="hover:text-white transition-colors cursor-pointer py-0.5 text-left flex items-center gap-1.5"
+                >
+                  <span>Privacy Policy</span>
+                </button>
+              </li>
+              <li>
+                <button 
+                  type="button"
+                  onClick={() => onOpenPolicy && onOpenPolicy('terms')} 
+                  className="hover:text-white transition-colors cursor-pointer py-0.5 text-left flex items-center gap-1.5"
+                >
+                  <span>Terms of Service</span>
+                </button>
+              </li>
+              <li>
+                <button 
+                  type="button"
+                  onClick={() => onOpenPolicy && onOpenPolicy('refund')} 
+                  className="hover:text-white transition-colors cursor-pointer py-0.5 text-left flex items-center gap-1.5"
+                >
+                  <span>Refund & Return Policy</span>
+                </button>
+              </li>
+              <li>
+                <button 
+                  type="button"
+                  onClick={() => onOpenPolicy && onOpenPolicy('cookie')} 
+                  className="hover:text-white transition-colors cursor-pointer py-0.5 text-left flex items-center gap-1.5"
+                >
+                  <span>Cookie Policy</span>
+                </button>
+              </li>
+              <li>
+                <button 
+                  type="button"
+                  onClick={() => onOpenCookieSettings && onOpenCookieSettings()} 
+                  className="hover:text-white transition-colors cursor-pointer py-0.5 text-left text-emerald-300 font-semibold flex items-center gap-1.5"
+                >
+                  <span>Cookie Settings</span>
+                </button>
+              </li>
+              <li>
+                <a 
+                  href="mailto:info@labukagro.com" 
+                  className="hover:text-white transition-colors py-0.5 text-left block"
+                >
+                  Contact Us
+                </a>
+              </li>
+            </ul>
+
+            <div className="pt-2 flex flex-col gap-1.5 text-[11px] text-emerald-300/90">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" strokeWidth={1.75} />
+                <span>NAFDAC Certified Agro-Processing</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
-                <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                <span>100% Hexane-Free Extraction</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-400" strokeWidth={1.75} />
+                <span>NDPA 2023 Data Privacy Compliant</span>
               </span>
             </div>
           </div>
@@ -248,15 +311,61 @@ export default function Footer({ onCategorySelect, onWholesaleClick, onOpenTrack
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-300/80 gap-3 text-center sm:text-left">
-          <div className="tabular-nums">
-            © {new Date().getFullYear()} Labuk Agro Ltd. All Rights Reserved. (Unit 22, TIC, Ado-Ekiti, Nigeria)
+        <div className="pt-6 sm:pt-8 flex flex-col lg:flex-row items-center justify-between text-xs text-emerald-300/80 gap-3 text-center lg:text-left">
+          <div className="space-y-1">
+            <div className="tabular-nums font-medium text-emerald-200">
+              © 2026 Labuk Agro Ltd. All Rights Reserved.
+            </div>
+            <div className="text-[11px] text-emerald-400/70">
+              Unit 22, Technology Incubation Center, Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-emerald-200">
+
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs text-emerald-200">
+            <button 
+              type="button" 
+              onClick={() => onOpenPolicy && onOpenPolicy('privacy')} 
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <span>•</span>
+            <button 
+              type="button" 
+              onClick={() => onOpenPolicy && onOpenPolicy('terms')} 
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Terms of Service
+            </button>
+            <span>•</span>
+            <button 
+              type="button" 
+              onClick={() => onOpenPolicy && onOpenPolicy('refund')} 
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Refund Policy
+            </button>
+            <span>•</span>
+            <button 
+              type="button" 
+              onClick={() => onOpenPolicy && onOpenPolicy('cookie')} 
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Cookie Policy
+            </button>
+            <span>•</span>
+            <button 
+              type="button" 
+              onClick={() => onOpenCookieSettings && onOpenCookieSettings()} 
+              className="hover:text-white transition-colors cursor-pointer underline text-emerald-300"
+            >
+              Cookie Settings
+            </button>
+            <span>•</span>
             <button 
               type="button" 
               onClick={onOpenTracking} 
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer font-semibold text-white"
             >
               Track Order
             </button>
@@ -264,16 +373,10 @@ export default function Footer({ onCategorySelect, onWholesaleClick, onOpenTrack
             <button 
               type="button" 
               onClick={onOpenAdmin} 
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer opacity-80 hover:opacity-100"
             >
               Staff Portal
             </button>
-            <span>•</span>
-            <span>Privacy Policy</span>
-            <span>•</span>
-            <span>Terms of Trade</span>
-            <span>•</span>
-            <span>Export Documentation</span>
           </div>
         </div>
 
