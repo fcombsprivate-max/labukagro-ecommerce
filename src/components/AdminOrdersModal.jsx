@@ -388,11 +388,12 @@ export default function AdminOrdersModal({ isOpen, onClose }) {
                     <div className="p-3.5 rounded-xl border border-[#e5e1d5] space-y-1 bg-[#faf9f5]">
                       <div className="font-bold text-stone-900 uppercase text-[10px] flex items-center gap-1.5 pb-1 border-b border-[#e5e1d5]">
                         <MapPin className="w-3.5 h-3.5 text-[#2d6a4f]" strokeWidth={1.75} />
-                        <span>Delivery Destination</span>
+                        <span>Fulfillment & Pick-Up</span>
                       </div>
-                      <div className="text-stone-800 mt-1">{selectedOrder.customer.address}</div>
-                      <div>{selectedOrder.customer.city}, {selectedOrder.customer.state}</div>
-                      <div>Method: <strong className="capitalize">{selectedOrder.customer.shippingMethod || 'Standard'}</strong></div>
+                      <div className="text-stone-800 mt-1 font-semibold">Self-Arranged Logistics / Customer Pick-Up</div>
+                      <div className="text-[11px] text-stone-600">Depot: TIC Unit 22, Ajilosun Ikere Rd, Ado Ekiti</div>
+                      <div className="text-[11px] text-stone-600">Customer Location: {selectedOrder.customer.city || 'N/A'}, {selectedOrder.customer.state || 'N/A'}</div>
+                      {selectedOrder.customer.notes && <div className="text-[11px] text-stone-700 italic">Notes: "{selectedOrder.customer.notes}"</div>}
                     </div>
                   </div>
 

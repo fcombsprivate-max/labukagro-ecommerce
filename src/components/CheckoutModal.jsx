@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, Loader2 } from 'lucide-react';
+import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, Loader2, MapPin, Copy, Check } from 'lucide-react';
 
 export default function CheckoutModal({ onOpenPolicy }) {
   const {
@@ -16,14 +16,15 @@ export default function CheckoutModal({ onOpenPolicy }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
-    address: '',
+    address: 'Labuk Agro Facility Collection (Unit 22, TIC, Ado-Ekiti)',
     city: '',
     state: 'Ekiti',
-    shippingMethod: 'standard',
+    shippingMethod: 'pickup',
     paymentMethod: 'paystack',
     notes: ''
   });
@@ -32,8 +33,8 @@ export default function CheckoutModal({ onOpenPolicy }) {
 
   if (!isCheckoutOpen) return null;
 
-  const shippingCostNGN = formData.shippingMethod === 'express' ? 4500 : (formData.shippingMethod === 'pickup' ? 0 : 2500);
-  const grandTotalNGN = finalTotalNGN + shippingCostNGN;
+  const shippingCostNGN = 0;
+  const grandTotalNGN = finalTotalNGN;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,10 +47,11 @@ export default function CheckoutModal({ onOpenPolicy }) {
           fullName: formData.fullName,
           email: formData.email,
           phone: formData.phone,
-          address: formData.address,
-          city: formData.city,
-          state: formData.state,
-          shippingMethod: formData.shippingMethod,
+          address: 'Labuk Agro Facility Collection (Unit 22, TIC, Ado-Ekiti)',
+          city: formData.city || 'Ado-Ekiti',
+          state: formData.state || 'Ekiti',
+          shippingMethod: 'pickup',
+          notes: formData.notes || '',
           marketingConsent: Boolean(marketingConsent)
         },
         items: cart.map(item => ({
@@ -57,7 +59,7 @@ export default function CheckoutModal({ onOpenPolicy }) {
           size: item.variant.size,
           quantity: item.quantity
         })),
-        shippingMethod: formData.shippingMethod,
+        shippingMethod: 'pickup',
         paymentMethod: formData.paymentMethod
       };
 
@@ -174,119 +176,87 @@ export default function CheckoutModal({ onOpenPolicy }) {
                 </div>
               </div>
 
-              {/* Shipping Address */}
+              {/* Logistics & Pick-Up Notice (Delivery is not handled by company) */}
               <div className="space-y-3 pt-2 border-t border-[#f1efe7]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#1b4332] text-white flex items-center justify-center text-[10px]">2</span>
-                  <span>Delivery Destination</span>
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Street Address</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Building number, street, landmark"
-                      value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
-                    />
+                <div className="bg-[#faf9f5] border-2 border-[#1b4332] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-lg bg-[#d8f3dc] text-[#1b4332] flex items-center justify-center shrink-0">
+                        <Building2 className="w-4 h-4 text-[#1b4332]" strokeWidth={2} />
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-[#143224] uppercase tracking-wide">
+                        Self-Arranged Logistics / Facility Pick-Up
+                      </h4>
+                    </div>
+                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-[#d8f3dc] text-[#1b4332] px-2.5 py-1 rounded-full">
+                      ₦0 Delivery Charge
+                    </span>
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">State / Region</label>
-                    <select
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
-                    >
-                      <option value="Ekiti">Ekiti State (Local Hub)</option>
-                      <option value="Lagos">Lagos State</option>
-                      <option value="Abuja">Abuja (FCT)</option>
-                      <option value="Oyo">Oyo State (Ibadan)</option>
-                      <option value="Ondo">Ondo State</option>
-                      <option value="Rivers">Rivers (Port Harcourt)</option>
-                      <option value="Kano">Kano State</option>
-                      <option value="Ogun">Ogun State</option>
-                      <option value="Ghana">Accra, Ghana (West Africa)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">City / Town</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Ado-Ekiti, Ikeja, Garki"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
-                    />
+
+                  <p className="text-xs text-stone-700 leading-relaxed font-normal">
+                    <strong className="text-stone-900 font-semibold">Important Notice:</strong> Labuk Agro Ltd does not provide direct shipping or delivery services. Once your payment is verified, your official <strong className="text-stone-900 font-semibold">Order Number</strong> and company <strong className="text-stone-900 font-semibold">pick-up depot address</strong> will be displayed immediately so you can dispatch a logistics courier of your choice (e.g. GIG Logistics, Speedaf, DHL, or your preferred driver/rider) to collect your order from our facility.
+                  </p>
+
+                  {/* Company Collection Address Preview */}
+                  <div className="bg-white rounded-xl p-3 border border-[#e5e1d5] flex items-start gap-2.5 text-xs text-stone-800">
+                    <MapPin className="w-4 h-4 text-[#2d6a4f] shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <div>
+                      <div className="font-bold text-[#143224]">Official Collection Facility Address:</div>
+                      <div>Labuk Agro Ltd, Unit 22, Technology Incubation Center (TIC), Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria</div>
+                      <div className="text-[11px] text-stone-500 mt-0.5">Pick-Up Desk Helpline: 0806 055 1016 / 0805 713 9999</div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Shipping Speed Selection */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-                  <label 
-                    className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all min-h-[52px] ${
-                      formData.shippingMethod === 'standard' 
-                        ? 'border-[#1b4332] bg-[#d8f3dc]/30' 
-                        : 'border-[#e5e1d5] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
+                {/* Customer Contact & Courier Notes */}
+                <div className="space-y-3 pt-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-[#1b4332] text-white flex items-center justify-center text-[10px]">2</span>
+                    <span>Customer & Collection Representative Details</span>
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1">Customer / Business City & State</label>
                       <input
-                        type="radio"
-                        name="shipping"
-                        value="standard"
-                        checked={formData.shippingMethod === 'standard'}
-                        onChange={() => setFormData({ ...formData, shippingMethod: 'standard' })}
+                        type="text"
+                        placeholder="e.g. Lagos, Abuja, Ado-Ekiti"
+                        value={formData.city}
+                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                        className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
                       />
-                      <span className="text-xs font-bold text-stone-900">Standard Dispatch</span>
                     </div>
-                    <div className="text-[11px] text-stone-600 mt-1">2-4 Business Days</div>
-                    <div className="text-xs font-bold text-[#1b4332] mt-1 tabular-nums">{formatPrice(2500)}</div>
-                  </label>
-
-                  <label 
-                    className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all min-h-[52px] ${
-                      formData.shippingMethod === 'express' 
-                        ? 'border-[#1b4332] bg-[#d8f3dc]/30' 
-                        : 'border-[#e5e1d5] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
+                    <div>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1">State / Region</label>
+                      <select
+                        value={formData.state}
+                        onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                        className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
+                      >
+                        <option value="Ekiti">Ekiti State (Facility Location)</option>
+                        <option value="Lagos">Lagos State</option>
+                        <option value="Abuja">Abuja (FCT)</option>
+                        <option value="Oyo">Oyo State (Ibadan)</option>
+                        <option value="Ondo">Ondo State</option>
+                        <option value="Rivers">Rivers (Port Harcourt)</option>
+                        <option value="Kano">Kano State</option>
+                        <option value="Ogun">Ogun State</option>
+                        <option value="Other">Other Nigerian State / Region</option>
+                      </select>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        Logistics / Courier Notes (Optional)
+                      </label>
                       <input
-                        type="radio"
-                        name="shipping"
-                        value="express"
-                        checked={formData.shippingMethod === 'express'}
-                        onChange={() => setFormData({ ...formData, shippingMethod: 'express' })}
+                        type="text"
+                        placeholder="e.g. 'I will send GIG Logistics' or 'Driver picking up on Friday'"
+                        value={formData.notes}
+                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                        className="w-full min-h-[42px] bg-[#faf9f5] border border-[#e5e1d5] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-900 focus:outline-hidden focus:border-[#1b4332]"
                       />
-                      <span className="text-xs font-bold text-stone-900">Priority Express</span>
                     </div>
-                    <div className="text-[11px] text-stone-600 mt-1">24-48 Hours</div>
-                    <div className="text-xs font-bold text-[#1b4332] mt-1 tabular-nums">{formatPrice(4500)}</div>
-                  </label>
-
-                  <label 
-                    className={`p-3 rounded-xl border flex flex-col justify-between cursor-pointer transition-all min-h-[52px] ${
-                      formData.shippingMethod === 'pickup' 
-                        ? 'border-[#1b4332] bg-[#d8f3dc]/30' 
-                        : 'border-[#e5e1d5] bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="shipping"
-                        value="pickup"
-                        checked={formData.shippingMethod === 'pickup'}
-                        onChange={() => setFormData({ ...formData, shippingMethod: 'pickup' })}
-                      />
-                      <span className="text-xs font-bold text-stone-900">TIC Pickup</span>
-                    </div>
-                    <div className="text-[11px] text-stone-600 mt-1">Unit 22, TIC Ado-Ekiti</div>
-                    <div className="text-xs font-bold text-[#1b4332] mt-1">FREE</div>
-                  </label>
+                  </div>
                 </div>
               </div>
 
@@ -353,11 +323,11 @@ export default function CheckoutModal({ onOpenPolicy }) {
                   <span className="font-semibold text-stone-900 tabular-nums">{formatPrice(finalTotalNGN)}</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
-                  <span>Shipping Dispatch</span>
-                  <span className="font-semibold text-stone-900 tabular-nums">{formatPrice(shippingCostNGN)}</span>
+                  <span>Logistics / Delivery</span>
+                  <span className="font-semibold text-[#2d6a4f]">₦0 (Customer Pick-Up)</span>
                 </div>
                 <div className="flex justify-between text-sm sm:text-base font-extrabold text-[#143224] pt-2 border-t border-[#e5e1d5]">
-                  <span>Total Due</span>
+                  <span>Total Payable</span>
                   <span className="tabular-nums">{formatPrice(grandTotalNGN)}</span>
                 </div>
               </div>
@@ -440,28 +410,57 @@ export default function CheckoutModal({ onOpenPolicy }) {
                   Thank You, {orderSummary.customer.fullName}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto mt-1 font-normal">
-                  Your order has been recorded at Labuk Agro Ltd. Dispatch details have been sent to <strong className="text-stone-900 tabular-nums">{orderSummary.customer.phone}</strong>.
+                  Your order has been recorded at Labuk Agro Ltd. Your official Order Number and company pick-up facility address are displayed below so you can arrange courier collection.
                 </p>
               </div>
 
-              {/* Receipt Card: Monospace tracking number used strictly here */}
-              <div className="bg-[#faf9f5] border border-[#e5e1d5] rounded-2xl p-4 sm:p-5 text-left space-y-3 sm:space-y-4 max-w-lg mx-auto text-xs">
-                <div className="flex justify-between items-center border-b border-[#e5e1d5] pb-3">
+              {/* Official Pick-Up Address & Order Number Callout Box */}
+              <div className="bg-[#faf9f5] border-2 border-[#1b4332] rounded-2xl p-4 sm:p-5 text-left space-y-3.5 max-w-lg mx-auto shadow-sm">
+                <div className="flex justify-between items-center border-b border-[#e5e1d5] pb-3 flex-wrap gap-2">
                   <div>
-                    <div className="text-[10px] text-stone-500 uppercase font-bold">Order Tracking ID</div>
-                    <div className="font-mono font-bold text-sm text-[#1b4332] tabular-nums tracking-wider">{orderSummary.orderId}</div>
+                    <div className="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Official Order Number</div>
+                    <div className="font-mono font-black text-base sm:text-lg text-[#1b4332] tabular-nums tracking-wider">{orderSummary.orderId}</div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-[10px] text-stone-500 uppercase font-bold">Date</div>
-                    <div className="font-semibold text-xs text-stone-900 tabular-nums">{orderSummary.date}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(`Labuk Agro Order Pick-Up Pass:\nOrder Number: ${orderSummary.orderId}\nCompany Collection Address: Unit 22, Technology Incubation Center (TIC), Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria\nContact Desk: 0806 055 1016 / 0805 713 9999\nCustomer: ${orderSummary.customer.fullName}`);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2500);
+                    }}
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copied ? 'Copied Details' : 'Copy Pick-Up Details'}</span>
+                  </button>
+                </div>
+
+                {/* Company Depot Address Card */}
+                <div className="bg-white rounded-xl p-3.5 border border-[#e5e1d5] space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#143224]">
+                    <MapPin className="w-4 h-4 text-[#2d6a4f] shrink-0" strokeWidth={1.75} />
+                    <span>Company Collection Facility Address:</span>
+                  </div>
+                  <div className="text-xs text-stone-800 font-semibold pl-5 leading-relaxed">
+                    Labuk Agro Ltd<br />
+                    Unit 22, Technology Incubation Center (TIC),<br />
+                    Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+                  </div>
+                  <div className="text-[11px] text-stone-600 pl-5 pt-1">
+                    Pick-Up Coordination Desk: 0806 055 1016 / 0805 713 9999
                   </div>
                 </div>
 
+                {/* Logistics Instructions */}
+                <div className="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100 text-xs text-[#1b4332] leading-relaxed">
+                  <strong>Courier Dispatch Instructions:</strong> Labuk Agro Ltd does not handle shipping. Please send a logistics company or courier of your choice (e.g. GIG Logistics, Speedaf, DHL, or local dispatch rider) to our facility address above. Provide your courier with Order Number: <span className="font-mono font-bold">{orderSummary.orderId}</span>.
+                </div>
+
                 {/* Items */}
-                <div className="space-y-2">
+                <div className="space-y-2 pt-2 border-t border-[#e5e1d5]">
                   <div className="text-[11px] font-bold text-stone-900 uppercase">Items Ordered</div>
                   {orderSummary.items.map((item, idx) => (
-                    <div key={idx} className="flex justify-between text-stone-700">
+                    <div key={idx} className="flex justify-between text-stone-700 text-xs">
                       <span>
                         <span className="tabular-nums">{item.quantity}</span>x {item.product.name} ({item.variant.size})
                       </span>
@@ -473,25 +472,21 @@ export default function CheckoutModal({ onOpenPolicy }) {
                 </div>
 
                 <div className="border-t border-[#e5e1d5] pt-3 flex justify-between font-extrabold text-sm text-[#143224]">
-                  <span>Total Amount Paid / Due</span>
+                  <span>Total Amount</span>
                   <span className="tabular-nums">{formatPrice(orderSummary.totalNGN)}</span>
-                </div>
-
-                <div className="border-t border-[#e5e1d5] pt-2 text-[11px] text-stone-600 font-normal">
-                  <strong className="text-stone-900 font-semibold">Delivery Address:</strong> {orderSummary.customer.address}, {orderSummary.customer.city}, {orderSummary.customer.state}
                 </div>
               </div>
 
               {/* Action buttons */}
               <div className="flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center justify-center gap-2.5 sm:gap-3 pt-2">
                 <a
-                  href={`https://wa.me/2348060551016?text=Hello%20Labuk%20Agro,%20I%20just%20placed%20order%20${orderSummary.orderId}%20for%20${encodeURIComponent(orderSummary.customer.fullName)}.`}
+                  href={`https://wa.me/2348060551016?text=${encodeURIComponent(`Hello Labuk Agro, I just placed order ${orderSummary.orderId} for ${orderSummary.customer.fullName}. I will arrange a courier to collect from Unit 22, TIC, Ado-Ekiti.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full xs:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#25d366] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:bg-[#20ba5a]"
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                  <span>Notify via WhatsApp</span>
+                  <span>Send Pick-Up Pass via WhatsApp</span>
                 </a>
 
                 <button

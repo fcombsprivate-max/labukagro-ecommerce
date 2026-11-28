@@ -43,7 +43,7 @@ export async function sendOrderConfirmationEmail(order) {
             <div style="background-color: #d8f3dc; border: 1px solid #b7e4c7; border-radius: 12px; padding: 16px; text-align: center;">
               <h2 style="color: #1b4332; margin: 0 0 6px 0; font-size: 18px;">Payment Received & Verified</h2>
               <p style="color: #2d6a4f; margin: 0; font-size: 13px; line-height: 1.5;">
-                Thank you for shopping with Labuk Agro. Your payment has been successfully received and verified. Your order has been confirmed, and we will process it for delivery.
+                Thank you for shopping with Labuk Agro. Your payment has been successfully received and verified. Your order is confirmed and is being packaged for collection.
               </p>
             </div>
           </td>
@@ -87,8 +87,8 @@ export async function sendOrderConfirmationEmail(order) {
                   <td style="padding-top: 10px; font-size: 13px; color: #292524; font-weight: bold; text-align: right;">₦${order.subtotalNGN.toLocaleString()}</td>
                 </tr>
                 <tr>
-                  <td colspan="2" style="padding: 6px 0; font-size: 13px; color: #57534e;">Shipping Dispatch</td>
-                  <td style="padding: 6px 0; font-size: 13px; color: #292524; font-weight: bold; text-align: right;">₦${order.shippingCostNGN.toLocaleString()}</td>
+                  <td colspan="2" style="padding: 6px 0; font-size: 13px; color: #57534e;">Logistics / Delivery</td>
+                  <td style="padding: 6px 0; font-size: 13px; color: #2d6a4f; font-weight: bold; text-align: right;">Customer Pick-Up (₦0)</td>
                 </tr>
                 <tr>
                   <td colspan="2" style="padding: 12px 0 0 0; font-size: 16px; color: #143224; font-weight: 800; border-top: 2px solid #1b4332;">Total Paid</td>
@@ -99,14 +99,26 @@ export async function sendOrderConfirmationEmail(order) {
           </td>
         </tr>
 
-        <!-- Delivery Destination -->
+        <!-- Official Company Pick-Up Address & Courier Instructions -->
         <tr>
           <td style="padding: 0 24px 24px 24px;">
-            <div style="background-color: #faf9f5; border-radius: 12px; padding: 14px; font-size: 12px; color: #57534e;">
-              <strong style="color: #143224; display: block; margin-bottom: 4px;">Delivery Destination:</strong>
-              ${order.customer.fullName}<br>
-              ${order.customer.address}, ${order.customer.city}, ${order.customer.state}<br>
-              Phone: ${order.customer.phone}
+            <div style="background-color: #faf9f5; border: 2px solid #1b4332; border-radius: 14px; padding: 18px; font-size: 13px; color: #292524;">
+              <div style="color: #1b4332; font-size: 14px; font-weight: 800; margin-bottom: 6px;">
+                📍 Company Collection Depot Address:
+              </div>
+              <div style="font-size: 13px; font-weight: bold; color: #143224; line-height: 1.5; margin-bottom: 12px; background-color: #ffffff; padding: 12px 14px; border-radius: 8px; border: 1px solid #e5e1d5;">
+                Labuk Agro Ltd<br>
+                Unit 22, Technology Incubation Center (TIC),<br>
+                Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+              </div>
+              <div style="color: #57534e; font-size: 12px; line-height: 1.6;">
+                <strong>Order Collection Reference:</strong> <span style="font-family: monospace; font-weight: bold; color: #1b4332; font-size: 13px;">${order.trackingId}</span><br>
+                <strong>Customer Name:</strong> ${order.customer.fullName} (${order.customer.phone})<br>
+                <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d6d3c9; color: #1b4332; font-weight: 600;">
+                  🚚 Logistics Pick-Up Instructions:
+                </div>
+                Labuk Agro does not handle delivery. Please send a logistics company or courier of your choice (e.g. GIG Logistics, Speedaf, DHL, or local dispatch rider) to our facility above to pick up your packaged order. Provide your courier with this Order Reference: <strong>${order.trackingId}</strong>.
+              </div>
             </div>
           </td>
         </tr>

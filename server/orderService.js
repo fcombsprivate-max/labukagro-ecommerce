@@ -12,13 +12,13 @@ export const OrderService = {
   /**
    * Initializes a new order and Paystack transaction.
    */
-  async initializeOrder({ customer, items, shippingMethod = 'standard', paymentMethod = 'paystack', originUrl = '' }) {
-    if (!customer || !customer.fullName || !customer.email || !customer.phone || !customer.address) {
-      throw new Error('Please provide complete customer contact and delivery details.');
+  async initializeOrder({ customer, items, shippingMethod = 'pickup', paymentMethod = 'paystack', originUrl = '' }) {
+    if (!customer || !customer.fullName || !customer.email || !customer.phone) {
+      throw new Error('Please provide your full name, email address, and phone number.');
     }
 
-    // 1. Calculate canonical total on server
-    const { validatedItems, subtotalNGN, shippingCostNGN, grandTotalNGN } = calculateOrderTotal(items, shippingMethod);
+    // 1. Calculate canonical total on server (₦0 shipping charge)
+    const { validatedItems, subtotalNGN, shippingCostNGN, grandTotalNGN } = calculateOrderTotal(items, 'pickup');
 
     // 2. Generate unique order reference
     const orderReference = generateOrderReference();
@@ -31,14 +31,15 @@ export const OrderService = {
         fullName: customer.fullName.trim(),
         email: customer.email.trim().toLowerCase(),
         phone: customer.phone.trim(),
-        address: customer.address.trim(),
+        address: customer.address ? customer.address.trim() : 'Labuk Agro Depot (Unit 22, TIC, Ado-Ekiti)',
         city: customer.city ? customer.city.trim() : 'Ado-Ekiti',
         state: customer.state ? customer.state.trim() : 'Ekiti',
-        shippingMethod
+        shippingMethod: 'pickup',
+        notes: customer.notes ? customer.notes.trim() : ''
       },
       items: validatedItems,
       subtotalNGN,
-      shippingCostNGN,
+      shippingCostNGN: 0,
       grandTotalNGN,
       paymentMethod,
       paymentStatus: 'PENDING'
@@ -231,8 +232,11 @@ export const OrderService = {
       orderReference: order.orderReference,
       customerName: order.customer.fullName,
       maskedPhone: order.customer.phone.replace(/(\d{4})\d+(\d{3})/, '$1****$2'),
-      deliveryAddress: `${order.customer.address}, ${order.customer.city}, ${order.customer.state}`,
-      shippingMethod: order.customer.shippingMethod,
+      deliveryAddress: order.customer.address || 'Labuk Agro Depot (Unit 22, TIC, Ado-Ekiti)',
+      shippingMethod: 'Customer Self-Arranged Pick-Up',
+      pickupAddress: 'Labuk Agro Ltd — Unit 22, Technology Incubation Center, Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria',
+      pickupDeskContact: '0806 055 1016 / 0805 713 9999',
+      pickupInstructions: 'Provide your Order Tracking ID and this facility address to your chosen logistics company (e.g. GIG Logistics, Speedaf, DHL, or local dispatch rider) to collect your packaged order.',
       items: order.items.map(i => ({
         name: i.name,
         size: i.size,

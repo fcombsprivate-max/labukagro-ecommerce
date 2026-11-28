@@ -1,1 +1,64 @@
-[]
+[
+  {
+    "id": "ord_1795862926921_hxb07g",
+    "orderReference": "ORD-MX0AF2VC-80717665",
+    "trackingId": "LAG-20261128-NS8FTS",
+    "customer": {
+      "fullName": "Adewale Johnson",
+      "email": "adewale@example.com",
+      "phone": "08012345678",
+      "address": "Labuk Agro Depot (Unit 22, TIC, Ado-Ekiti)",
+      "city": "Ado Ekiti",
+      "state": "Ekiti State",
+      "shippingMethod": "pickup",
+      "notes": ""
+    },
+    "items": [
+      {
+        "productId": "labuk-natural-honey",
+        "name": "Labuk 100% Pure Natural Honey",
+        "category": "Honey & Extracts",
+        "size": "1 Litre Bottle",
+        "quantity": 2,
+        "unitPriceNGN": 8000,
+        "lineTotalNGN": 16000,
+        "image": null
+      }
+    ],
+    "subtotalNGN": 16000,
+    "shippingCostNGN": 0,
+    "grandTotalNGN": 16000,
+    "currency": "NGN",
+    "paymentMethod": "paystack",
+    "paymentStatus": "PAID",
+    "paystackReference": "ORD-MX0AF2VC-80717665",
+    "paystackPaidAt": "2026-11-28T10:48:54.575Z",
+    "deliveryStatus": "Order Received",
+    "createdAt": "2026-11-28T10:48:46.921Z",
+    "updatedAt": "2026-11-28T10:48:54.586Z",
+    "auditLog": [
+      {
+        "action": "Order Created",
+        "previousStatus": null,
+        "newStatus": "PENDING",
+        "timestamp": "2026-11-28T10:48:46.921Z",
+        "user": "Customer",
+        "notes": "Checkout initialized"
+      },
+      {
+        "action": "Payment Verified & Confirmed",
+        "previousStatus": "PENDING",
+        "newStatus": "PAID",
+        "timestamp": "2026-11-28T10:48:54.579Z",
+        "user": "Paystack Verification",
+        "notes": "Verified via Paystack. Channel: card (test). Assigned Tracking ID: LAG-20261128-NS8FTS"
+      }
+    ],
+    "emailSent": true,
+    "paystackMetadata": {
+      "channel": "card (test)",
+      "gatewayResponse": "Successful",
+      "isSandbox": true
+    }
+  }
+]

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, Copy, Check, Download, MessageSquare, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Copy, Check, Download, MessageSquare, AlertCircle, Loader2, ArrowRight, Building2, MapPin, Phone, Share2 } from 'lucide-react';
 
 export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackOrder }) {
   const [loading, setLoading] = useState(true);
@@ -129,46 +129,73 @@ export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackO
               {/* Exact Required Messaging */}
               <div className="space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#143224] tracking-tight">
-                  Payment Received!
+                  Payment Received & Verified!
                 </h2>
                 <p className="text-xs xs:text-sm sm:text-base text-stone-700 max-w-lg mx-auto leading-relaxed font-normal">
                   Thank you for shopping with Labuk Agro. Your payment has been successfully received and verified.
                 </p>
                 <p className="text-xs xs:text-sm text-stone-600 max-w-lg mx-auto leading-relaxed font-normal">
-                  Your order has been confirmed, and we will process it for delivery. Your order will get to you very soon.
+                  Your order is confirmed and is being packaged for collection. Please review the official collection details below.
                 </p>
               </div>
 
-              {/* Prominent Tracking ID Box */}
-              <div className="bg-[#faf9f5] border-2 border-[#1b4332] rounded-2xl p-4 sm:p-5 text-center space-y-2 max-w-lg mx-auto shadow-xs">
-                <div className="text-[11px] font-bold text-[#2d6a4f] uppercase tracking-wider">
-                  Your Official Order Tracking ID
-                </div>
-                <div className="flex items-center justify-center gap-2.5 flex-wrap">
-                  <span className="font-mono text-lg xs:text-xl sm:text-2xl font-black text-[#143224] tracking-wider tabular-nums bg-white px-3 py-1.5 rounded-xl border border-[#e5e1d5]">
-                    {order.trackingId}
+              {/* Prominent Official Pick-Up Details & Order Number Card */}
+              <div className="bg-[#faf9f5] border-2 border-[#1b4332] rounded-2xl p-4 sm:p-6 text-center space-y-4 max-w-lg mx-auto shadow-md">
+                <div className="space-y-1.5">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-[#2d6a4f] uppercase tracking-wider bg-[#d8f3dc] px-2.5 py-1 rounded-full">
+                    Official Order Pick-Up Reference
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-4 h-4 text-emerald-300" strokeWidth={2} />
-                        <span>Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" strokeWidth={1.75} />
-                        <span>Copy ID</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
+                    <span className="font-mono text-xl xs:text-2xl sm:text-3xl font-black text-[#143224] tracking-wider tabular-nums bg-white px-4 py-2 rounded-xl border border-[#e5e1d5] shadow-xs">
+                      {order.trackingId}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const text = `Labuk Agro Pick-Up Pass:\nOrder Number: ${order.trackingId}\nCompany Collection Address: Unit 22, Technology Incubation Center (TIC), Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria\nContact Desk: 0806 055 1016 / 0805 713 9999\nCustomer: ${order.customer.fullName}`;
+                        navigator.clipboard.writeText(text);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2500);
+                      }}
+                      className="min-h-[42px] px-4 py-2 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-300" strokeWidth={2} />
+                          <span>Copied Details!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4" strokeWidth={1.75} />
+                          <span>Copy Pick-Up Details</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <p className="text-[11px] sm:text-xs text-stone-600 font-medium pt-1">
-                  Please keep your tracking ID safe. You can use it to track your order or contact our support team regarding your purchase.
-                </p>
+
+                {/* Company Pick-Up Facility Address Card */}
+                <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#e5e1d5] text-left space-y-1.5 shadow-xs">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#143224]">
+                    <Building2 className="w-4 h-4 text-[#2d6a4f] shrink-0" strokeWidth={1.75} />
+                    <span>Company Collection Facility Address:</span>
+                  </div>
+                  <div className="text-xs sm:text-sm text-stone-900 font-bold leading-relaxed pl-6">
+                    Labuk Agro Ltd<br />
+                    Unit 22, Technology Incubation Center (TIC),<br />
+                    Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-stone-600 pl-6 pt-1">
+                    <Phone className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                    <span>Depot Coordination Desk: 0806 055 1016 / 0805 713 9999</span>
+                  </div>
+                </div>
+
+                {/* Courier Dispatch Instructions */}
+                <div className="bg-emerald-50/80 rounded-xl p-3 sm:p-3.5 border border-emerald-200/80 text-left text-xs text-[#1b4332] leading-relaxed">
+                  <strong className="block text-[#143224] font-bold mb-1">🚚 How to Collect Your Packaged Order:</strong>
+                  Labuk Agro Ltd does not handle delivery. Please share your Order Number (<strong className="font-mono text-stone-900">{order.trackingId}</strong>) and our facility address with a logistics company or courier of your choice (e.g. <strong>GIG Logistics</strong>, <strong>Speedaf</strong>, <strong>DHL</strong>, or your local dispatch rider) to collect your packaged order.
+                </div>
               </div>
 
               {/* Order Details Receipt Card */}
@@ -222,8 +249,8 @@ export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackO
                     <span className="font-semibold text-stone-900 tabular-nums">₦{order.subtotalNGN.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-stone-600">
-                    <span>Delivery Dispatch ({order.customer.shippingMethod || 'Standard'})</span>
-                    <span className="font-semibold text-stone-900 tabular-nums">₦{order.shippingCostNGN.toLocaleString()}</span>
+                    <span>Logistics / Delivery</span>
+                    <span className="font-semibold text-[#2d6a4f] tabular-nums">₦0 (Customer Pick-Up)</span>
                   </div>
                   <div className="flex justify-between text-sm sm:text-base font-extrabold text-[#143224] pt-2 border-t border-[#e5e1d5]">
                     <span>Total Amount Paid</span>
@@ -231,11 +258,11 @@ export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackO
                   </div>
                 </div>
 
-                {/* Delivery Address */}
+                {/* Customer Details */}
                 <div className="border-t border-[#e5e1d5] pt-2.5 text-[11px] text-stone-600">
-                  <strong className="text-stone-900 font-semibold block mb-0.5">Delivery Address:</strong>
+                  <strong className="text-stone-900 font-semibold block mb-0.5">Purchaser & Collection Contact:</strong>
                   {order.customer.fullName} ({order.customer.phone})<br />
-                  {order.customer.address}, {order.customer.city}, {order.customer.state}
+                  {order.customer.email}
                 </div>
               </div>
 

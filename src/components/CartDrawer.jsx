@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, Trash2, ShoppingBag, ArrowRight, Tag, Truck, ShieldCheck } from 'lucide-react';
+import { X, Trash2, ShoppingBag, ArrowRight, Tag, Truck, ShieldCheck, Building2, MapPin } from 'lucide-react';
 
 export default function CartDrawer() {
   const {
@@ -73,27 +73,15 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Free Shipping Progress Indicator */}
+        {/* Facility Pick-Up & Logistics Notice */}
         <div className="bg-[#f4f2eb] px-4 sm:px-5 py-2.5 sm:py-3 border-b border-[#e5e1d5] text-xs">
-          <div className="flex items-center justify-between font-semibold text-stone-900 mb-1.5">
-            <span className="flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-[#2d6a4f] shrink-0" strokeWidth={1.75} />
-              {progressPercent >= 100 ? (
-                <span className="text-[#2d6a4f] font-bold">Free Nationwide Delivery qualified</span>
-              ) : (
-                <span>
-                  Add <strong className="tabular-nums">₦{amountRemaining.toLocaleString('en-NG')}</strong> more for Free Delivery
-                </span>
-              )}
-            </span>
-            <span className="font-bold tabular-nums">{progressPercent}%</span>
+          <div className="flex items-center gap-1.5 text-[#1b4332] font-bold">
+            <Building2 className="w-4 h-4 text-[#2d6a4f] shrink-0" strokeWidth={1.75} />
+            <span>Facility Pick-Up & Third-Party Logistics Collection</span>
           </div>
-          <div className="w-full bg-stone-300 h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-[#2d6a4f] h-full rounded-full transition-all duration-500"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
+          <p className="text-[11px] text-stone-600 mt-1 leading-relaxed font-normal">
+            Labuk Agro does not handle delivery. Once payment is made, send a logistics courier of your choice with your Order Number to collect your items from our Ado-Ekiti depot.
+          </p>
         </div>
 
         {/* Cart Items List */}
@@ -233,15 +221,9 @@ export default function CartDrawer() {
                 </div>
               )}
 
-              <div className="flex justify-between">
-                <span>Estimated Delivery</span>
-                <span className="font-semibold text-stone-900">
-                  {progressPercent >= 100 ? (
-                    <span className="text-[#2d6a4f] font-bold">FREE</span>
-                  ) : (
-                    'Calculated at checkout'
-                  )}
-                </span>
+              <div className="flex justify-between text-xs text-stone-600">
+                <span>Delivery / Logistics</span>
+                <span className="font-semibold text-[#2d6a4f]">Customer Pick-Up (₦0)</span>
               </div>
 
               <div className="flex justify-between text-base font-extrabold text-[#143224] pt-2 border-t border-[#e5e1d5]">
@@ -262,7 +244,7 @@ export default function CartDrawer() {
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500">
               <ShieldCheck className="w-3.5 h-3.5 text-[#2d6a4f]" strokeWidth={1.75} />
-              <span>Certified NAFDAC Standard Delivery</span>
+              <span>NAFDAC Certified Agro Extracts • Direct Depot Collection</span>
             </div>
           </div>
         )}

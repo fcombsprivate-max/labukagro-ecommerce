@@ -61,18 +61,20 @@ export const SERVER_PRODUCTS = {
 };
 
 export const SHIPPING_RATES = {
-  standard: 2500,
-  express: 4500,
-  pickup: 0
+  pickup: 0,
+  customer_logistics: 0,
+  standard: 0,
+  express: 0
 };
 
 /**
  * Validates and calculates order totals server-side using the canonical catalog.
+ * Note: Labuk Agro fulfills all orders via Customer Self-Arranged Pickup / Logistics (₦0 shipping charge).
  * @param {Array} rawItems Array of { product: { id }, variant: { size }, quantity }
- * @param {string} shippingMethod 'standard' | 'express' | 'pickup'
+ * @param {string} shippingMethod 'pickup' | 'customer_logistics'
  * @returns {{ validatedItems: Array, subtotalNGN: number, shippingCostNGN: number, grandTotalNGN: number }}
  */
-export function calculateOrderTotal(rawItems = [], shippingMethod = 'standard') {
+export function calculateOrderTotal(rawItems = [], shippingMethod = 'pickup') {
   if (!Array.isArray(rawItems) || rawItems.length === 0) {
     throw new Error('Shopping cart cannot be empty.');
   }
@@ -114,11 +116,9 @@ export function calculateOrderTotal(rawItems = [], shippingMethod = 'standard') 
     });
   }
 
-  const shippingCostNGN = SHIPPING_RATES[shippingMethod] !== undefined 
-    ? SHIPPING_RATES[shippingMethod] 
-    : SHIPPING_RATES.standard;
-
-  const grandTotalNGN = subtotalNGN + shippingCostNGN;
+  // Delivery is not handled by Labuk Agro; customers send third-party logistics (₦0)
+  const shippingCostNGN = 0;
+  const grandTotalNGN = subtotalNGN;
 
   return {
     validatedItems,

@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { X, Search, Package, Clock, CheckCircle2, Truck, Home, AlertCircle, Loader2, ShieldCheck, MapPin } from 'lucide-react';
+import { X, Search, Package, Clock, CheckCircle2, Truck, Home, AlertCircle, Loader2, ShieldCheck, MapPin, Copy, Check, Building2, Phone } from 'lucide-react';
 
 const STAGES = [
   { key: 'Order Received', label: 'Order Received', icon: Package },
   { key: 'Processing', label: 'Processing at Facility', icon: Clock },
-  { key: 'Ready for Dispatch', label: 'Ready for Dispatch', icon: ShieldCheck },
-  { key: 'Dispatched', label: 'In Transit / Dispatched', icon: Truck },
-  { key: 'Delivered', label: 'Delivered', icon: Home }
+  { key: 'Ready for Dispatch', label: 'Ready for Pickup / Dispatch', icon: ShieldCheck },
+  { key: 'Dispatched', label: 'Collected / In Transit', icon: Truck },
+  { key: 'Delivered', label: 'Completed / Handed Over', icon: Home }
 ];
 
 export default function OrderTrackingModal({ isOpen, onClose, initialTrackingId = '', initialVerify = '' }) {
@@ -15,11 +15,25 @@ export default function OrderTrackingModal({ isOpen, onClose, initialTrackingId 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [order, setOrder] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (initialTrackingId) setTrackingId(initialTrackingId);
     if (initialVerify) setVerificationValue(initialVerify);
   }, [initialTrackingId, initialVerify]);
+
+  const handleCopyDetails = () => {
+    if (!order) return;
+    const text = `📦 LABUK AGRO ORDER PICK-UP DETAILS
+Tracking ID: ${order.trackingId}
+Customer: ${order.customerName}
+Collection Facility: Labuk Agro Ltd, Unit 22, Technology Incubation Center (TIC), Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+Facility Helpline: 0806 055 1016 / 0805 713 9999
+Instructions: Please present this Tracking ID to the depot dispatch desk to collect this order.`;
+    navigator.clipboard?.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
 
   if (!isOpen) return null;
 
@@ -247,17 +261,63 @@ export default function OrderTrackingModal({ isOpen, onClose, initialTrackingId 
                   </div>
                 </div>
 
-                {/* Delivery Destination */}
-                <div className="bg-[#faf9f5] p-4 rounded-2xl border border-[#e5e1d5] space-y-2">
-                  <div className="font-bold text-stone-900 uppercase text-[11px] pb-1 border-b border-[#e5e1d5] flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#2d6a4f]" strokeWidth={1.75} />
-                    <span>Destination Details</span>
+                {/* Company Pickup Facility & Handover Pass */}
+                <div className="bg-[#f0f7f3] p-4 rounded-2xl border border-emerald-200/80 space-y-3">
+                  <div className="flex items-center justify-between pb-1.5 border-b border-emerald-200/60">
+                    <div className="font-bold text-[#143224] uppercase text-[11px] flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-[#2d6a4f]" strokeWidth={2} />
+                      <span>Facility Collection Depot</span>
+                    </div>
+                    <span className="text-[10px] font-bold bg-[#d8f3dc] text-[#143224] px-2 py-0.5 rounded-full">
+                      Self-Arranged Pickup
+                    </span>
                   </div>
-                  <div className="text-stone-700 leading-relaxed">
-                    <strong className="text-stone-900 block">{order.customerName}</strong>
-                    <p className="mt-1">{order.deliveryAddress}</p>
-                    <p className="mt-1 text-stone-500">Contact: {order.maskedPhone}</p>
-                    <p className="mt-1 text-[11px] text-stone-500">Method: {order.shippingMethod || 'Standard Dispatch'}</p>
+
+                  <div className="space-y-1.5 text-xs text-stone-700 leading-relaxed">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-stone-500 block">Depot Address</span>
+                      <strong className="text-stone-900 font-semibold block">
+                        Labuk Agro Ltd — Unit 22, Technology Incubation Center, Ajilosun Ikere Road, Ado Ekiti, Ekiti State, Nigeria
+                      </strong>
+                    </div>
+
+                    <div className="pt-1 flex flex-wrap items-center gap-x-3 text-[11px] text-stone-600">
+                      <span className="flex items-center gap-1">
+                        <Phone className="w-3 h-3 text-[#2d6a4f]" /> 0806 055 1016
+                      </span>
+                      <span>•</span>
+                      <span>0805 713 9999</span>
+                    </div>
+
+                    <div className="pt-2 border-t border-emerald-100 text-[11px] text-[#143224] bg-white/70 p-2.5 rounded-xl border border-emerald-100">
+                      <p className="font-semibold text-stone-900 mb-0.5">Courier Collection Pass:</p>
+                      <p>
+                        Present Tracking ID <strong className="font-mono text-[#143224]">{order.trackingId}</strong> to depot staff or send your chosen logistics rider (GIG, Speedaf, DHL, or local dispatch) to this facility for handover.
+                      </p>
+                    </div>
+
+                    <div className="pt-1 flex items-center justify-between text-[11px] text-stone-500">
+                      <span>Customer: <strong className="text-stone-800">{order.customerName}</strong></span>
+                      <span>Tel: {order.maskedPhone}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyDetails}
+                      className="w-full mt-2 py-2 px-3 bg-white hover:bg-emerald-50 text-[#143224] border border-[#1b4332]/30 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Copied to Clipboard!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy Pick-Up & Depot Details</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>
