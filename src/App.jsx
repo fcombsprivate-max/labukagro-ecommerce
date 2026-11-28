@@ -14,6 +14,7 @@ import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ConsultationModal from './components/ConsultationModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import FloatingCart from './components/FloatingCart';
 import OrderSuccessModal from './components/OrderSuccessModal';
 import OrderTrackingModal from './components/OrderTrackingModal';
 import AdminOrdersModal from './components/AdminOrdersModal';
@@ -236,6 +237,9 @@ function StoreLayout() {
 
       {/* Direct WhatsApp Widget */}
       <FloatingWhatsApp />
+
+      {/* Floating Top-Right Cart Shortcut */}
+      <FloatingCart />
     </div>
   );
 }

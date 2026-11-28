@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useCart } from '../context/CartContext';
 import { ShoppingBag, Search, Phone, Menu, X } from 'lucide-react';
 
 export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setActiveCategory, onOpenTracking }) {
   const { totalItemCount, setIsCartOpen, setIsConsultationOpen } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bump, setBump] = useState(false);
+  const prevCount = useRef(totalItemCount);
+
+  useEffect(() => {
+    if (totalItemCount > prevCount.current) {
+      setBump(true);
+      const timer = setTimeout(() => setBump(false), 500);
+      return () => clearTimeout(timer);
+    }
+    prevCount.current = totalItemCount;
+  }, [totalItemCount]);
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
@@ -143,10 +154,10 @@ export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setA
           <button 
             type="button"
             onClick={() => setIsCartOpen(true)} 
-            className="relative min-h-[38px] xs:min-h-[40px] px-2.5 xs:px-3.5 py-1.5 xs:py-2 rounded-xl bg-[#1b4332] text-white hover:bg-[#2d6a4f] active:scale-[0.98] transition-all shadow-xs cursor-pointer flex items-center gap-1.5 xs:gap-2 group shrink-0"
+            className={`relative min-h-[38px] xs:min-h-[40px] px-2.5 xs:px-3.5 py-1.5 xs:py-2 rounded-xl bg-[#1b4332] text-white hover:bg-[#2d6a4f] active:scale-[0.98] transition-all shadow-xs cursor-pointer flex items-center gap-1.5 xs:gap-2 group shrink-0 ${bump ? 'scale-105 ring-4 ring-emerald-400/50' : ''}`}
             aria-label="View Shopping Cart"
           >
-            <ShoppingBag className="w-4 h-4 transition-transform group-hover:scale-105" strokeWidth={1.75} />
+            <ShoppingBag className={`w-4 h-4 transition-transform group-hover:scale-105 ${bump ? 'animate-cart-bump' : ''}`} strokeWidth={1.75} />
             <span className="text-xs font-bold hidden xxs:inline xs:inline">Cart</span>
             {totalItemCount > 0 && (
               <span className="bg-amber-600 text-white text-[11px] font-extrabold px-1.5 py-0.2 rounded-full tabular-nums">
