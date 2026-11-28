@@ -54,10 +54,15 @@ export async function handleApiRequest(req, res) {
     // 3. POST /payment/webhook
     if (pathname === '/payment/webhook' && req.method === 'POST') {
       const rawBody = await readRawBody(req);
-      const signature = req.headers['x-paystack-signature'] || '';
-      const result = await OrderService.processWebhook(rawBody, signature);
-      res.statusCode = 200;
-      res.end(JSON.stringify({ status: 'success', data: result }));
+      const signature = req.headers['x-paystack-signature'] || req.headers['X-Paystack-Signature'] || '';
+      try {
+        const result = await OrderService.processWebhook(rawBody, signature);
+        res.statusCode = 200;
+        res.end(JSON.stringify({ status: 'success', data: result }));
+      } catch (webhookErr) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ status: 'error', message: webhookErr.message }));
+      }
       return;
     }
 

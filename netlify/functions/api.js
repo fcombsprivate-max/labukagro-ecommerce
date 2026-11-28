@@ -49,9 +49,13 @@ export async function handler(event, context) {
 
     // 3. POST /payment/webhook
     if (path === '/payment/webhook' && event.httpMethod === 'POST') {
-      const signature = event.headers['x-paystack-signature'] || '';
-      const result = await OrderService.processWebhook(Buffer.from(rawBody), signature);
-      return { statusCode: 200, headers, body: JSON.stringify({ status: 'success', data: result }) };
+      const signature = event.headers['x-paystack-signature'] || event.headers['X-Paystack-Signature'] || '';
+      try {
+        const result = await OrderService.processWebhook(Buffer.from(rawBody), signature);
+        return { statusCode: 200, headers, body: JSON.stringify({ status: 'success', data: result }) };
+      } catch (webhookErr) {
+        return { statusCode: 400, headers, body: JSON.stringify({ status: 'error', message: webhookErr.message }) };
+      }
     }
 
     // 4. POST /orders/track

@@ -134,7 +134,21 @@ export const OrderService = {
       };
     }
 
-    // Security check: Validate amount & currency
+    // Security check: Validate currency (must strictly be NGN)
+    if (verification.currency && verification.currency.toUpperCase() !== (order.currency || 'NGN').toUpperCase()) {
+      console.error(`[SECURITY ALERT] Payment currency mismatch for order ${order.id}: Expected ${order.currency}, received ${verification.currency}`);
+      await OrderDB.update(order.id, { paymentStatus: 'FAILED' });
+      await OrderDB.addAuditLog(order.id, {
+        action: 'Currency Mismatch Alert',
+        previousStatus: 'PENDING',
+        newStatus: 'FAILED',
+        user: 'Security Sentinel',
+        notes: `Currency mismatch: Expected ${order.currency}, received ${verification.currency}`
+      });
+      throw new Error(`Currency mismatch: Expected ${order.currency}, received ${verification.currency}`);
+    }
+
+    // Security check: Validate amount
     if (verification.amountNGN !== null && Math.abs(verification.amountNGN - order.grandTotalNGN) > 1) {
       console.error(`[SECURITY ALERT] Payment amount mismatch for order ${order.id}: Expected ₦${order.grandTotalNGN}, received ₦${verification.amountNGN}`);
       await OrderDB.update(order.id, {

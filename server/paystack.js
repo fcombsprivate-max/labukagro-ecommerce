@@ -183,7 +183,14 @@ export const PaystackService = {
         .update(rawBody)
         .digest('hex');
 
-      return crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(signature));
+      const hashBuf = Buffer.from(hash, 'utf-8');
+      const sigBuf = Buffer.from(signature, 'utf-8');
+
+      if (hashBuf.length !== sigBuf.length) {
+        return false;
+      }
+
+      return crypto.timingSafeEqual(hashBuf, sigBuf);
     } catch (err) {
       console.error('[WEBHOOK SIGNATURE ERROR]:', err);
       return false;
