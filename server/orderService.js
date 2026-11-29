@@ -3,7 +3,7 @@ import { OrderDB } from './db.js';
 import { calculateOrderTotal } from './catalog.js';
 import { generateOrderReference, generateTrackingId } from './tracking.js';
 import { PaystackService } from './paystack.js';
-import { sendOrderConfirmationEmail } from './email.js';
+import { sendOrderConfirmationEmail, sendOrderStatusUpdateEmail } from './email.js';
 
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'labuk_agro_admin_sec_2026';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'LabukAgro@Admin2026';
@@ -320,6 +320,15 @@ export const OrderService = {
       user: adminUser,
       notes: notes || `Delivery status progressed to ${newDeliveryStatus}`
     });
+
+    // Send customer notification email if status changed to Ready, Dispatched, or Delivered
+    if (['Ready for Dispatch', 'Dispatched', 'Delivered'].includes(newDeliveryStatus)) {
+      try {
+        await sendOrderStatusUpdateEmail(updated, oldStatus, newDeliveryStatus, notes);
+      } catch (emailErr) {
+        console.error('[STATUS EMAIL ERROR]:', emailErr);
+      }
+    }
 
     return await OrderDB.getById(orderId);
   }

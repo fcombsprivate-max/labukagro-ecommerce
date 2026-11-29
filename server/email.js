@@ -180,3 +180,124 @@ export async function sendOrderConfirmationEmail(order) {
   // Gracefully return logged status
   return { success: true, live: false, logged: true };
 }
+
+/**
+ * Sends customer notification when the fulfillment status changes
+ * (e.g. Ready for Collection, Dispatched, Delivered / Handed Over).
+ */
+export async function sendOrderStatusUpdateEmail(order, previousStatus, newStatus, notes = '') {
+  const customerEmail = order.customer.email;
+  const isDelivered = newStatus === 'Delivered';
+  const isReady = newStatus === 'Ready for Dispatch';
+
+  const subject = isDelivered
+    ? `Order Handover Completed: ${order.trackingId} — Labuk Agro Ltd`
+    : isReady
+    ? `Your Order is Ready for Collection: ${order.trackingId} — Labuk Agro Ltd`
+    : `Order Status Update: ${order.trackingId} (${newStatus}) — Labuk Agro Ltd`;
+
+  const bannerTitle = isDelivered
+    ? 'Order Handover Completed & Delivered'
+    : isReady
+    ? 'Your Package is Ready for Collection'
+    : `Fulfillment Stage: ${newStatus}`;
+
+  const bannerDesc = isDelivered
+    ? 'Your order has been successfully handed over at our collection facility. Thank you for choosing Labuk Agro Ltd!'
+    : isReady
+    ? 'Your order has been packaged, inspected, and sealed. You or your chosen logistics courier can now pick it up from our facility.'
+    : `Your order status has progressed from "${previousStatus}" to "${newStatus}".`;
+
+  const updateHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>${subject}</title>
+    </head>
+    <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #faf9f5; margin: 0; padding: 24px; color: #292524;">
+      <table align="center" width="100%" max-width="600" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e5e1d5; overflow: hidden; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <!-- Header -->
+        <tr>
+          <td style="background-color: #1b4332; padding: 24px; text-align: center;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 22px;">LABUK AGRO LTD</h1>
+            <p style="color: #d8f3dc; margin: 4px 0 0 0; font-size: 12px;">Sustainable Agro-Processing & Farm Produce • Ado-Ekiti</p>
+          </td>
+        </tr>
+        
+        <!-- Status Banner -->
+        <tr>
+          <td style="padding: 24px;">
+            <div style="background-color: #d8f3dc; border: 1px solid #b7e4c7; border-radius: 12px; padding: 18px; text-align: center;">
+              <h2 style="color: #1b4332; margin: 0 0 6px 0; font-size: 18px;">${bannerTitle}</h2>
+              <p style="color: #2d6a4f; margin: 0; font-size: 13px; line-height: 1.5;">${bannerDesc}</p>
+              ${notes ? `<p style="margin: 8px 0 0 0; font-size: 12px; color: #143224; font-style: italic;">Note from Depot: "${notes}"</p>` : ''}
+            </div>
+          </td>
+        </tr>
+
+        <!-- Tracking Details -->
+        <tr>
+          <td style="padding: 0 24px 20px 24px;">
+            <div style="background-color: #faf9f5; border: 1px dashed #2d6a4f; border-radius: 12px; padding: 16px; text-align: center;">
+              <div style="font-size: 11px; text-transform: uppercase; color: #57534e; font-weight: bold;">Tracking Reference</div>
+              <div style="font-size: 20px; font-weight: 800; color: #1b4332; font-family: monospace; letter-spacing: 1.5px; margin: 6px 0;">
+                ${order.trackingId}
+              </div>
+              <div style="font-size: 12px; color: #57534e;">
+                Customer: <strong>${order.customer.fullName}</strong> • Status: <strong style="color: #1b4332;">${newStatus}</strong>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Facility Address -->
+        <tr>
+          <td style="padding: 0 24px 24px 24px;">
+            <div style="background-color: #ffffff; border: 1px solid #e5e1d5; border-radius: 12px; padding: 14px; font-size: 12px; color: #57534e; line-height: 1.5;">
+              <strong style="color: #143224; display: block; margin-bottom: 4px;">Collection Depot Location:</strong>
+              Labuk Agro Ltd, Unit 22, Technology Incubation Center (TIC), Ajilosun Ikere Road, Ado Ekiti, Ekiti State.<br>
+              Helpline: 0806 055 1016 / 0805 713 9999
+            </div>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color: #f7f5ef; padding: 16px; text-align: center; font-size: 11px; color: #78716c; border-top: 1px solid #e5e1d5;">
+            Labuk Agro Ltd • Nature • Nurture • Sustain
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  console.log(`[STATUS EMAIL] Dispatched '${newStatus}' notification for order ${order.trackingId} to ${customerEmail}`);
+
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    try {
+      const nodemailer = await import('nodemailer').catch(() => null);
+      if (nodemailer) {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: parseInt(process.env.SMTP_PORT || '587', 10),
+          secure: process.env.SMTP_SECURE === 'true',
+          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        });
+
+        await transporter.sendMail({
+          from: process.env.SMTP_FROM || '"Labuk Agro Ltd" <orders@labukagro.com>',
+          to: customerEmail,
+          subject,
+          html: updateHtml
+        });
+        return { success: true, live: true };
+      }
+    } catch (err) {
+      console.error('[STATUS EMAIL ERROR]:', err);
+    }
+  }
+
+  return { success: true, live: false, logged: true };
+}
