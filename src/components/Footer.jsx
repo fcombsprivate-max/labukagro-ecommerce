@@ -380,13 +380,6 @@ export default function Footer({
           </div>
         </div>
 
-        {/* Extreme End Notice */}
-        <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#1b4332] text-center">
-          <div className="inline-block bg-[#0b1c15] text-[#a7f3d0] border border-[#2d6a4f] py-2.5 px-3.5 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide break-words max-w-full">
-            An LTC technologies demo website this isn't live and shouldn't be treated as such
-          </div>
-        </div>
-
       </div>
     </footer>
   );

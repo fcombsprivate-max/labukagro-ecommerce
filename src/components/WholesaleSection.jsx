@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, MessageSquare, Truck, ShieldCheck, Package, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, Truck, ShieldCheck, Package, Loader2 } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function WholesaleSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -96,7 +97,7 @@ export default function WholesaleSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#25d366] text-white font-bold text-xs shadow-sm hover:bg-[#20ba5a] w-full xs:w-auto"
                     >
-                      <MessageSquare className="w-4 h-4" strokeWidth={1.75} />
+                      <WhatsAppIcon className="w-5 h-5" />
                       <span>Speed Up via WhatsApp</span>
                     </a>
                   </div>

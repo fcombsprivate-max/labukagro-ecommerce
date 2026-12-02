@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, MessageCircle, Loader2, MapPin, Copy, Check } from 'lucide-react';
+import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, Loader2, MapPin, Copy, Check, Phone, Clock } from 'lucide-react';
 import { buildCartOrderWhatsAppUrl } from '../utils/whatsapp';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function CheckoutModal({ onOpenPolicy }) {
   const {
@@ -134,26 +135,38 @@ export default function CheckoutModal({ onOpenPolicy }) {
           {step === 'form' ? (
             <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               
-              {/* Temporary WhatsApp Direct Order Banner (Pending Paystack Activation) */}
-              <div className="rounded-2xl bg-[#f0f7f3] border border-[#2d6a4f]/30 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-1 text-xs">
-                  <div className="font-extrabold text-[#143224] flex items-center gap-1.5">
-                    <MessageCircle className="w-4 h-4 text-[#25d366] shrink-0" strokeWidth={2} />
-                    <span>Need to Order Right Now? Use WhatsApp (Paystack Pending)</span>
-                  </div>
-                  <p className="text-[11px] text-stone-600 leading-relaxed">
-                    While Paystack online card checkout is pending live activation, tap below to send your complete order to our sales desk on WhatsApp for quick processing.
-                  </p>
+              {/* Temporary WhatsApp Direct Order Banner (Displayed Only at Checkout Pending Paystack) */}
+              <div className="rounded-2xl bg-[#f0f7f3] border-2 border-[#2d6a4f]/40 p-4 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold uppercase tracking-wide">
+                    <Clock className="w-3 h-3 shrink-0" strokeWidth={2} />
+                    <span>Paystack Checkout Pending</span>
+                  </span>
+                  <h4 className="text-xs sm:text-sm font-extrabold text-[#143224]">
+                    Place Your Order Directly on WhatsApp for Now
+                  </h4>
                 </div>
-                <a
-                  href={buildCartOrderWhatsAppUrl(cart, grandTotalNGN, formatPrice, formData)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#25d366] hover:bg-[#20ba5a] active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all shrink-0 whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current shrink-0" />
-                  <span>Order on WhatsApp</span>
-                </a>
+                <p className="text-[11px] sm:text-xs text-stone-600 leading-relaxed">
+                  While our Paystack online payment gateway is being activated, please send your order directly to our sales desk on WhatsApp for quick confirmation and depot pickup details.
+                </p>
+                <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2">
+                  <a
+                    href={buildCartOrderWhatsAppUrl(cart, grandTotalNGN, formatPrice, formData)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all whitespace-nowrap"
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                    <span>Contact on WhatsApp to Order</span>
+                  </a>
+                  <a
+                    href="tel:+2348060551016"
+                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-[#faf9f5] text-[#1b4332] border border-[#e5e1d5] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors tabular-nums whitespace-nowrap"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#2d6a4f] shrink-0" strokeWidth={1.85} />
+                    <span>0806 055 1016</span>
+                  </a>
+                </div>
               </div>
 
               {/* Customer Contact */}
@@ -508,7 +521,7 @@ export default function CheckoutModal({ onOpenPolicy }) {
                   rel="noopener noreferrer"
                   className="w-full xs:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#25d366] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:bg-[#20ba5a]"
                 >
-                  <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Send Pick-Up Pass via WhatsApp</span>
                 </a>
 

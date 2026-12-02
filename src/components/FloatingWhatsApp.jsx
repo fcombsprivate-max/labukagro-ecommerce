@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function FloatingWhatsApp() {
   return (
@@ -13,10 +13,10 @@ export default function FloatingWhatsApp() {
         href="https://wa.me/2348060551016?text=Hello%20Labuk%20Agro,%20I'm%20visiting%20your%20website%20and%20would%20like%20to%20place%20an%20order%20or%20make%20an%20inquiry."
         target="_blank"
         rel="noopener noreferrer"
-        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 hover:bg-[#20ba5a] transition-all cursor-pointer ring-4 ring-white/80"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer ring-2 ring-[#e5e1d5] p-0.5 overflow-hidden"
         aria-label="Direct WhatsApp Chat with Labuk Agro"
       >
-        <MessageCircle className="w-6 h-6 sm:w-8 sm:h-8 fill-current" />
+        <WhatsAppIcon className="w-full h-full rounded-xl" />
       </a>
     </aside>
   );

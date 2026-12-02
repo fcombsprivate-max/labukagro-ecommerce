@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
 import { Sprout, LineChart, ArrowRight, PhoneCall } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function HighlightBanners({ onShopCastorClick }) {
   const { setIsConsultationOpen } = useCart();
@@ -42,9 +43,10 @@ export default function HighlightBanners({ onShopCastorClick }) {
                 href="https://wa.me/2348060551016?text=Hello%20Labuk%20Agro,%20I%20am%20interested%20in%20ordering%20Castor%20Oil"
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-full xs:w-auto min-h-[44px] px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center text-center"
+                className="w-full xs:w-auto min-h-[44px] px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 border border-white/20 transition-all flex items-center justify-center gap-2 text-center"
               >
-                WhatsApp Order
+                <WhatsAppIcon className="w-5 h-5" />
+                <span>WhatsApp Order</span>
               </a>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, Copy, Check, Download, MessageSquare, AlertCircle, Loader2, ArrowRight, Building2, MapPin, Phone, Share2 } from 'lucide-react';
+import { CheckCircle2, Copy, Check, Download, AlertCircle, Loader2, ArrowRight, Building2, MapPin, Phone, Share2 } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackOrder }) {
   const [loading, setLoading] = useState(true);
@@ -114,7 +115,7 @@ export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackO
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#e5e1d5] text-stone-900 font-bold text-xs flex items-center justify-center gap-2 hover:bg-stone-50"
                 >
-                  <MessageSquare className="w-4 h-4" strokeWidth={1.75} />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Contact Support via WhatsApp</span>
                 </a>
               </div>
@@ -286,7 +287,7 @@ export default function OrderSuccessModal({ reference, isOpen, onClose, onTrackO
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#25d366] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:bg-[#20ba5a]"
                 >
-                  <MessageSquare className="w-4 h-4" strokeWidth={1.75} />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Notify via WhatsApp</span>
                 </a>
 

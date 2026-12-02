@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, Trash2, ShoppingBag, ArrowRight, Tag, Truck, ShieldCheck, Building2, MapPin, MessageCircle } from 'lucide-react';
-import { buildCartOrderWhatsAppUrl } from '../utils/whatsapp';
+import { X, Trash2, ShoppingBag, ArrowRight, Tag, Truck, ShieldCheck, Building2, MapPin } from 'lucide-react';
 
 export default function CartDrawer() {
   const {
@@ -233,32 +232,11 @@ export default function CartDrawer() {
               </div>
             </div>
 
-            {/* WhatsApp Quick Order Banner while Paystack is pending */}
-            <div className="rounded-xl bg-[#f0f7f3] border border-[#2d6a4f]/25 p-3 space-y-2 text-xs">
-              <div className="font-bold text-[#143224] flex items-center gap-1.5">
-                <MessageCircle className="w-4 h-4 text-[#25d366] shrink-0" strokeWidth={2} />
-                <span>Order Directly on WhatsApp (Paystack Pending)</span>
-              </div>
-              <p className="text-[11px] text-stone-600 leading-relaxed">
-                Online Paystack checkout is currently pending activation. Tap below to send your cart items directly to our WhatsApp sales desk.
-              </p>
-              <a
-                href={buildCartOrderWhatsAppUrl(cart, finalTotalNGN, formatPrice)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#25d366] hover:bg-[#20ba5a] active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
-              >
-                <MessageCircle className="w-4 h-4 fill-current shrink-0" />
-                <span>Place Order on WhatsApp</span>
-                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-              </a>
-            </div>
-
             {/* Checkout Action: Emphasized CTA */}
             <button
               type="button"
               onClick={handleCheckoutClick}
-              className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] active:scale-[0.98] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+              className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} />

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useCart } from '../context/CartContext';
-import { ShoppingBag, Search, Phone, Menu, X } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setActiveCategory, onOpenTracking }) {
   const { totalItemCount, setIsCartOpen, setIsConsultationOpen } = useCart();
@@ -27,28 +28,6 @@ export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setA
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5e1d5] transition-all">
-      {/* Top Utility Bar */}
-      <div className="bg-[#1b4332] text-emerald-100 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 font-medium tracking-wide">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
-          <div className="flex items-center gap-1.5 xs:gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span className="truncate xs:overflow-visible">NAFDAC Certified Cold-Pressed Castor Oil</span>
-            <span className="hidden md:inline text-emerald-300">• Unit 22, TIC, Ado-Ekiti</span>
-          </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <a 
-              href="tel:+2348060551016" 
-              className="flex items-center gap-1.5 hover:text-white transition-colors tabular-nums min-h-[24px]"
-            >
-              <Phone className="w-3.5 h-3.5 text-emerald-300 shrink-0" strokeWidth={1.75} />
-              <span>0806 055 1016</span>
-            </a>
-            <span className="hidden sm:inline text-emerald-600">|</span>
-            <span className="hidden sm:inline text-emerald-200">Direct Farm Gate</span>
-          </div>
-        </div>
-      </div>
-
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Logo & Title: Full text without truncation */}
@@ -247,7 +226,15 @@ export default function Navbar({ searchTerm, setSearchTerm, activeCategory, setA
           </div>
 
           <div className="pt-3 border-t border-[#e5e1d5] flex items-center justify-between text-xs text-stone-600">
-            <span>Direct WhatsApp / Call:</span>
+            <a
+              href="https://wa.me/2348060551016"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium hover:text-[#1b4332]"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Direct WhatsApp / Call:</span>
+            </a>
             <a href="tel:+2348060551016" className="font-bold text-[#1b4332] tabular-nums min-h-[32px] flex items-center">
               0806 055 1016
             </a>

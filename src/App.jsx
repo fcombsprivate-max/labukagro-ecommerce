@@ -15,7 +15,6 @@ import CheckoutModal from './components/CheckoutModal';
 import ConsultationModal from './components/ConsultationModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import FloatingCart from './components/FloatingCart';
-import WhatsAppOrderBanner from './components/WhatsAppOrderBanner';
 import OrderSuccessModal from './components/OrderSuccessModal';
 import OrderTrackingModal from './components/OrderTrackingModal';
 import AdminOrdersModal from './components/AdminOrdersModal';
@@ -142,9 +141,6 @@ function StoreLayout() {
         onOpenTracking={() => setIsTrackingOpen(true)}
       />
 
-      {/* Temporary WhatsApp Order Banner (Pending Paystack Activation) */}
-      <WhatsAppOrderBanner />
-
       {/* Hero Section */}
       <Hero
         onShopClick={handleShopClick}
@@ -186,9 +182,9 @@ function StoreLayout() {
         onOpenCookieSettings={handleOpenCookieSettings}
       />
 
-      {/* Extreme End Notice */}
-      <div className="bg-[#0b1c15] text-stone-400 py-3.5 px-4 text-center text-xs sm:text-sm font-medium border-t border-white/10 tracking-wide break-words">
-        An LTC technologies demo website this isn't live and shouldn't be treated as such
+      {/* Extreme End Brand Mark */}
+      <div className="bg-[#0b1c15] text-stone-400 py-3.5 px-4 text-center text-xs sm:text-sm font-semibold border-t border-white/10 tracking-wide">
+        LTC technologies<sup className="text-[10px] ml-0.5">™</sup>
       </div>
 
       {/* Modals & Overlays */}

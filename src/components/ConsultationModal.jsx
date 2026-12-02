@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, CheckCircle2, LineChart, Phone, Loader2 } from 'lucide-react';
+import { X, CheckCircle2, LineChart, Loader2 } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function ConsultationModal() {
   const { isConsultationOpen, setIsConsultationOpen } = useCart();
@@ -73,7 +74,7 @@ export default function ConsultationModal() {
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#25d366] text-white font-bold text-xs shadow-sm inline-flex items-center justify-center gap-2 hover:bg-[#20ba5a] w-full"
                 >
-                  <Phone className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Connect with Agronomist on WhatsApp</span>
                 </a>
                 <button
