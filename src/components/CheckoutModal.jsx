@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, Loader2, MapPin, Copy, Check } from 'lucide-react';
+import { X, CheckCircle2, ShieldCheck, CreditCard, Building2, Download, MessageSquare, MessageCircle, Loader2, MapPin, Copy, Check } from 'lucide-react';
+import { buildCartOrderWhatsAppUrl } from '../utils/whatsapp';
 
 export default function CheckoutModal({ onOpenPolicy }) {
   const {
@@ -133,6 +134,28 @@ export default function CheckoutModal({ onOpenPolicy }) {
           {step === 'form' ? (
             <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               
+              {/* Temporary WhatsApp Direct Order Banner (Pending Paystack Activation) */}
+              <div className="rounded-2xl bg-[#f0f7f3] border border-[#2d6a4f]/30 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1 text-xs">
+                  <div className="font-extrabold text-[#143224] flex items-center gap-1.5">
+                    <MessageCircle className="w-4 h-4 text-[#25d366] shrink-0" strokeWidth={2} />
+                    <span>Need to Order Right Now? Use WhatsApp (Paystack Pending)</span>
+                  </div>
+                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                    While Paystack online card checkout is pending live activation, tap below to send your complete order to our sales desk on WhatsApp for quick processing.
+                  </p>
+                </div>
+                <a
+                  href={buildCartOrderWhatsAppUrl(cart, grandTotalNGN, formatPrice, formData)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#25d366] hover:bg-[#20ba5a] active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all shrink-0 whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4 fill-current shrink-0" />
+                  <span>Order on WhatsApp</span>
+                </a>
+              </div>
+
               {/* Customer Contact */}
               <div className="space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">

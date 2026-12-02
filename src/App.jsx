@@ -15,6 +15,7 @@ import CheckoutModal from './components/CheckoutModal';
 import ConsultationModal from './components/ConsultationModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import FloatingCart from './components/FloatingCart';
+import WhatsAppOrderBanner from './components/WhatsAppOrderBanner';
 import OrderSuccessModal from './components/OrderSuccessModal';
 import OrderTrackingModal from './components/OrderTrackingModal';
 import AdminOrdersModal from './components/AdminOrdersModal';
@@ -140,6 +141,9 @@ function StoreLayout() {
         setActiveCategory={setActiveCategory}
         onOpenTracking={() => setIsTrackingOpen(true)}
       />
+
+      {/* Temporary WhatsApp Order Banner (Pending Paystack Activation) */}
+      <WhatsAppOrderBanner />
 
       {/* Hero Section */}
       <Hero
